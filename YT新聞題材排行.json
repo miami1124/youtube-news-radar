@@ -470,7 +470,7 @@
     },
     {
       "parameters": {
-        "sendTo": "samchang176@gmail.com",
+        "sendTo": "your@email.com",
         "subject": "={{ $json.subject }}",
         "message": "={{ $json.html }}",
         "options": {}
@@ -527,7 +527,7 @@
     {
       "parameters": {
         "operation": "send",
-        "to": "U970d6e484607445514ee7a7ea31e3dca",
+        "to": "Uxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "messages": {
           "values": [
             {
