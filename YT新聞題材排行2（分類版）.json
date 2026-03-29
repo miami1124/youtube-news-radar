@@ -1,0 +1,836 @@
+{
+  "name": "YT新聞題材排行2（分類版）",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -320,
+        112
+      ],
+      "id": "03d019d0-6ee2-4d87-8af8-52c4d05dcab6",
+      "name": "⏰ 早報觸發 06:00"
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/videos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet,statistics"
+            },
+            {
+              "name": "chart",
+              "value": "mostPopular"
+            },
+            {
+              "name": "regionCode",
+              "value": "TW"
+            },
+            {
+              "name": "maxResults",
+              "value": "40"
+            },
+            {
+              "name": "videoCategoryId",
+              "value": "25"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        16,
+        -160
+      ],
+      "id": "60ab7a92-6933-40fd-aaae-a25042f8be1c",
+      "name": "📡 抓取新聞政治 Top40",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "9MDVn345tnVsKls8",
+          "name": "YouTube account 2"
+        },
+        "oAuth2Api": {
+          "id": "ghO5xd8gEmdhpGhY",
+          "name": "字幕上傳"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/videos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet,statistics"
+            },
+            {
+              "name": "chart",
+              "value": "mostPopular"
+            },
+            {
+              "name": "regionCode",
+              "value": "TW"
+            },
+            {
+              "name": "maxResults",
+              "value": "20"
+            },
+            {
+              "name": "videoCategoryId",
+              "value": "17"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        16,
+        0
+      ],
+      "id": "a7bcc994-faf8-40bb-afb9-5fde856af12d",
+      "name": "📡 抓取運動 Top20",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "9MDVn345tnVsKls8",
+          "name": "YouTube account 2"
+        },
+        "oAuth2Api": {
+          "id": "ghO5xd8gEmdhpGhY",
+          "name": "字幕上傳"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/videos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet,statistics"
+            },
+            {
+              "name": "chart",
+              "value": "mostPopular"
+            },
+            {
+              "name": "regionCode",
+              "value": "TW"
+            },
+            {
+              "name": "maxResults",
+              "value": "20"
+            },
+            {
+              "name": "videoCategoryId",
+              "value": "24"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        16,
+        176
+      ],
+      "id": "8e62690e-2cee-4564-b81e-c1b58acf37de",
+      "name": "📡 抓取娛樂 Top20",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "9MDVn345tnVsKls8",
+          "name": "YouTube account 2"
+        },
+        "oAuth2Api": {
+          "id": "ghO5xd8gEmdhpGhY",
+          "name": "字幕上傳"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/videos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet,statistics"
+            },
+            {
+              "name": "chart",
+              "value": "mostPopular"
+            },
+            {
+              "name": "regionCode",
+              "value": "TW"
+            },
+            {
+              "name": "maxResults",
+              "value": "20"
+            },
+            {
+              "name": "videoCategoryId",
+              "value": "22"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        16,
+        352
+      ],
+      "id": "784801ac-7420-4c97-a850-85f52fa4cc0b",
+      "name": "📡 抓取生活 Top20",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "9MDVn345tnVsKls8",
+          "name": "YouTube account 2"
+        },
+        "oAuth2Api": {
+          "id": "ghO5xd8gEmdhpGhY",
+          "name": "字幕上傳"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst taggedItems = (data.items || []).map(item => ({ ...item, _bucket: 'news' }));\nreturn [{ json: { items: taggedItems, _bucket: 'news' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        -160
+      ],
+      "id": "26fbc762-bca1-4e3d-95ce-25661b11c326",
+      "name": "🏷️ 標記：新聞"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst taggedItems = (data.items || []).map(item => ({ ...item, _bucket: '運動' }));\nreturn [{ json: { items: taggedItems, _bucket: '運動' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "7a0a6732-a95c-41e0-a360-c4124829c50d",
+      "name": "🏷️ 標記：運動"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst taggedItems = (data.items || []).map(item => ({ ...item, _bucket: '娛樂' }));\nreturn [{ json: { items: taggedItems, _bucket: '娛樂' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        192
+      ],
+      "id": "efcdc9a0-48ea-4377-9f41-9ebcc8f95c92",
+      "name": "🏷️ 標記：娛樂"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst taggedItems = (data.items || []).map(item => ({ ...item, _bucket: '生活' }));\nreturn [{ json: { items: taggedItems, _bucket: '生活' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        368
+      ],
+      "id": "6ee5953e-e7ea-40ac-93aa-bc4f3195d4c0",
+      "name": "🏷️ 標記：生活"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allItems = $input.all();\nlet allVideos = [];\nfor (const item of allItems) {\n  const videos = item.json.items || [];\n  const bucket = item.json._bucket || 'news';\n  videos.forEach(v => { v._bucket = bucket; });\n  allVideos = allVideos.concat(videos);\n}\n\nconst seen = new Set();\nconst deduped = allVideos.filter(video => {\n  if (seen.has(video.id)) return false;\n  seen.add(video.id);\n  return true;\n});\n\nconst filtered = deduped.filter(video => {\n  const channel = video.snippet?.channelTitle || '';\n  if (channel.includes('- Topic')) return false;\n  return true;\n});\n\nconst results = [];\nfor (const video of filtered) {\n  const s = video.statistics || {};\n  const snippet = video.snippet || {};\n  const views = parseInt(s.viewCount || 0);\n  const likes = parseInt(s.likeCount || 0);\n  const comments = parseInt(s.commentCount || 0);\n  if (views === 0) continue;\n\n  const title = snippet.title || '';\n  const channel = snippet.channelTitle || '';\n  const taiwanKeywords = ['台灣','台北','台中','高雄','立院','民進黨','國民黨','柯文哲','賴清德','總統府'];\n  const isTaiwanContent = taiwanKeywords.some(k => title.includes(k) || channel.includes(k));\n\n  const commentDensity = (comments / views) * 100;\n  const likeRate = (likes / views) * 100;\n  const densityScore = Math.min(commentDensity / 2, 10);\n  const likeScore = Math.min(likeRate * 5, 10);\n  const taiwanScore = isTaiwanContent ? 10 : 0;\n  const rawScore = densityScore * 0.40 + likeScore * 0.25 + taiwanScore * 0.15;\n  const viralScore = Math.min(10, rawScore / 0.8);\n\n  const publishedAt = snippet.publishedAt || '';\n  let hoursAgo = '';\n  if (publishedAt) {\n    const diff = Date.now() - new Date(publishedAt).getTime();\n    const hours = Math.floor(diff / 3600000);\n    const mins = Math.floor((diff % 3600000) / 60000);\n    if (hours >= 24) hoursAgo = `${Math.floor(hours / 24)}天前`;\n    else if (hours > 0) hoursAgo = `${hours}小時前`;\n    else hoursAgo = `${mins}分鐘前`;\n  }\n\n  results.push({\n    videoId: video.id,\n    title: snippet.title,\n    channelTitle: snippet.channelTitle,\n    views, likes, comments,\n    commentDensity: parseFloat(commentDensity.toFixed(3)),\n    isTaiwanContent,\n    publishedAt, hoursAgo,\n    url: `https://www.youtube.com/watch?v=${video.id}`,\n    thumbnail: snippet.thumbnails?.medium?.url || snippet.thumbnails?.default?.url || '',\n    viralScore: parseFloat(viralScore.toFixed(1)),\n    _bucket: video._bucket || 'news'\n  });\n}\n\nresults.sort((a, b) => b.viralScore - a.viralScore);\nreturn results.map(r => ({ json: r }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        80
+      ],
+      "id": "f868460f-178c-41bf-88f6-150c3ef1afa1",
+      "name": "🧹 去重過濾 + 計算熱度分"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1104,
+        80
+      ],
+      "id": "035639db-61a2-46c1-a70e-459457c2e853",
+      "name": "🔁 逐部影片處理"
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/commentThreads",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet"
+            },
+            {
+              "name": "videoId",
+              "value": "={{ $json.videoId }}"
+            },
+            {
+              "name": "maxResults",
+              "value": "20"
+            },
+            {
+              "name": "order",
+              "value": "relevance"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1296,
+        240
+      ],
+      "id": "d8abe991-867a-4f35-b07c-5f825eea08fe",
+      "name": "💬 抓取熱門留言",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "9MDVn345tnVsKls8",
+          "name": "YouTube account 2"
+        },
+        "oAuth2Api": {
+          "id": "ghO5xd8gEmdhpGhY",
+          "name": "字幕上傳"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const videoData = $('🔁 逐部影片處理').item.json;\nconst commentItems = $input.first().json.items || [];\nconst topComments = commentItems.map(c => {\n  const s = c.snippet?.topLevelComment?.snippet || {};\n  return { text: s.textDisplay || '', likes: s.likeCount || 0, author: s.authorDisplayName || '' };\n});\nconst chineseCount = topComments.filter(c => /[\\u4e00-\\u9fff]/.test(c.text)).length;\nconst chineseRatio = topComments.length > 0 ? chineseCount / topComments.length : 0;\nreturn [{ json: { ...videoData, topComments, chineseRatio: parseFloat(chineseRatio.toFixed(2)) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1504,
+        240
+      ],
+      "id": "d1f0ca44-7cc9-40c9-8e29-e3e164d2746f",
+      "name": "🔗 合併影片與留言"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        64
+      ],
+      "id": "a23f6a92-4a43-467a-8c90-abf7dfaf5ace",
+      "name": "📦 彙整所有影片資料"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allData = $input.first().json.data || [];\n\nconst newsItems = allData.filter(d => d._bucket === 'news');\nconst sportsItems = allData.filter(d => d._bucket === '運動');\nconst entItems = allData.filter(d => d._bucket === '娛樂');\nconst lifeItems = allData.filter(d => d._bucket === '生活');\n\nfunction top5(items) {\n  return items\n    .sort((a, b) => b.viralScore - a.viralScore)\n    .slice(0, 5)\n    .map((item, i) => ({\n      videoId: item.videoId,\n      newsTitle: item.title,\n      category: item._bucket,\n      resonanceScore: null,\n      keywords: [],\n      commentSentiment: '中性',\n      viralScore: item.viralScore,\n      finalScore: item.viralScore,\n      views: item.views,\n      likes: item.likes,\n      comments: item.comments,\n      hoursAgo: item.hoursAgo,\n      thumbnail: item.thumbnail,\n      url: item.url,\n      rank: i + 1\n    }));\n}\n\nreturn [{ json: {\n  newsItems,\n  nonNews: {\n    '運動': top5(sportsItems),\n    '娛樂': top5(entItems),\n    '生活': top5(lifeItems)\n  }\n}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        64
+      ],
+      "id": "4b9d6138-5e08-45f1-ad91-45601a7ff856",
+      "name": "📊 分流：新聞 vs 其他"
+    },
+    {
+      "parameters": {
+        "jsCode": "const newsItems = $input.first().json.newsItems || [];\nconst videoList = newsItems.map((d, index) => {\n  const commentSample = (d.topComments || []).slice(0, 5)\n    .map(c => `    - ${c.text}（👍${c.likes}）`).join('\\n');\n  return `${index + 1}. videoId: ${d.videoId}\n   標題: ${d.title}\n   頻道: ${d.channelTitle}\n   觀看數: ${d.views}\n   按讚數: ${d.likes}\n   留言數: ${d.comments}\n   留言密度: ${d.commentDensity}%\n   台灣內容: ${d.isTaiwanContent ? '是' : '否'}\n   Viral Score: ${d.viralScore}\n   URL: ${d.url}\n   熱門留言：\n${commentSample || '    （無留言）'}`;\n}).join('\\n\\n');\nreturn [{ json: { videoDataString: videoList } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1872,
+        64
+      ],
+      "id": "e6256990-f9b4-4b7f-b94a-1e933669d5a8",
+      "name": "📝 整理資料給 AI"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=以下是今日 YouTube 影片資料：\n\n{{ $json.videoDataString }}\n\n請幫每部影片細分分類並輸出。"
+            },
+            {
+              "role": "system",
+              "content": "你是一位資深國際新聞主編，深諳社會學理論，目標受眾是「30-39歲的青壯年族群」。\n\n【你的任務】\n以下影片全部來自 YouTube 新聞政治類別，請幫每部影片細分到以下四個子分類，並評估共鳴程度。\n\n【四個子分類定義】\n- 政治：台灣政治、政策、選舉、社會運動、公眾人物爭議言論\n- 社會：社會事件、治安、教育、性別、世代議題、台灣社會現象\n- 國際：海外政治、國際局勢、跨國事件、地緣政治\n- 財經：股市、房市、物價、產業動態、經濟政策、個人理財、薪資\n\n【30-39 歲共鳴分（0-3）】\n- 3：直接觸及這世代痛點（房價、育兒、職場、兩岸、薪資）\n- 2：有社會討論，間接相關\n- 1：有話題性但關係不大\n- 0：幾乎無關\n\n【標題規則】\n- 兩句，用「！」或「？」隔開，合計不超過 15 字\n\n【關鍵詞規則】\n- 3 個關鍵詞，每個不超過 4 字\n\n【輸出格式】\n只輸出 JSON array，不要有任何其他文字、不要有 markdown 符號：\n[\n  {\n    \"videoId\": \"原始videoId\",\n    \"newsTitle\": \"第一句！第二句\",\n    \"category\": \"政治\",\n    \"resonanceScore\": 3,\n    \"keywords\": [\"關鍵詞1\", \"關鍵詞2\", \"關鍵詞3\"],\n    \"commentSentiment\": \"負面\"\n  }\n]\ncategory 只能是：政治、社會、國際、財經"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        64
+      ],
+      "id": "d2856f8c-3ddf-4cef-8e56-0576683f41c9",
+      "name": "🤖 AI 細分新聞分類",
+      "credentials": {
+        "openAiApi": {
+          "id": "QLVuVygWA7fpPkOl",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.output[0].content[0].text;\nconst cleaned = raw.replace(/```json|```/g, '').trim();\nconst aiResults = JSON.parse(cleaned);\n\nconst newsItems = $('📊 分流：新聞 vs 其他').first().json.newsItems || [];\nconst nonNews = $('📊 分流：新聞 vs 其他').first().json.nonNews || {};\n\n// 合併 AI 結果跟原始新聞資料\nconst merged = aiResults\n  .filter(item => item.category !== null)\n  .map(item => {\n    const original = newsItems.find(d => d.videoId === item.videoId);\n    if (!original) return null;\n    const viralScore = original.viralScore || 0;\n    const resonanceScore = (item.resonanceScore || 0) / 3 * 10;\n    const finalScore = viralScore * 0.60 + resonanceScore * 0.40;\n    return {\n      videoId: item.videoId,\n      newsTitle: item.newsTitle,\n      category: item.category,\n      resonanceScore: item.resonanceScore,\n      keywords: item.keywords,\n      commentSentiment: item.commentSentiment,\n      viralScore: original.viralScore,\n      finalScore: parseFloat(finalScore.toFixed(1)),\n      views: original.views,\n      likes: original.likes,\n      comments: original.comments,\n      hoursAgo: original.hoursAgo,\n      thumbnail: original.thumbnail,\n      url: original.url\n    };\n  })\n  .filter(item => item !== null);\n\n// 新聞四類各取前五\nconst newsCategories = ['政治', '社會', '國際', '財經'];\nconst result = {};\nnewsCategories.forEach(cat => {\n  result[cat] = merged\n    .filter(item => item.category === cat)\n    .sort((a, b) => b.finalScore - a.finalScore)\n    .slice(0, 5)\n    .map((item, i) => ({ ...item, rank: i + 1 }));\n});\n\n// 合併非新聞類\nresult['運動'] = nonNews['運動'] || [];\nresult['娛樂'] = nonNews['娛樂'] || [];\nresult['生活'] = nonNews['生活'] || [];\n\nreturn [{ json: result }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2384,
+        64
+      ],
+      "id": "43322ea5-4ca7-4ec8-8ccc-76c79d511fa9",
+      "name": "🔍 解析 AI 輸出結果"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\nconst now = new Date().toLocaleString('zh-TW', {\n  timeZone: 'Asia/Taipei',\n  year: 'numeric', month: '2-digit', day: '2-digit',\n  hour: '2-digit', minute: '2-digit'\n});\nconst session = new Date().toLocaleString('zh-TW', {\n  timeZone: 'Asia/Taipei', hour: '2-digit', hour12: false\n}) < '12' ? '早報' : '晚報';\n\nconst categoryConfig = {\n  '政治': { color: '#E8531A', emoji: '🏛️' },\n  '社會': { color: '#8B5CF6', emoji: '🌐' },\n  '國際': { color: '#3B82F6', emoji: '🌏' },\n  '財經': { color: '#EF4444', emoji: '💰' },\n  '運動': { color: '#10B981', emoji: '🏆' },\n  '娛樂': { color: '#F59E0B', emoji: '🎬' },\n  '生活': { color: '#06B6D4', emoji: '🌿' },\n};\n\nfunction fmtNum(n) {\n  if (!n) return '0';\n  if (n >= 10000) return (n / 10000).toFixed(1) + '萬';\n  if (n >= 1000) return (n / 1000).toFixed(1) + 'K';\n  return String(n);\n}\n\nfunction makeVideoRow(item, rank) {\n  const score = (item.finalScore || item.viralScore || 0).toFixed(1);\n  const title = (item.newsTitle || item.title || '').substring(0, 30);\n  const keywords = (item.keywords || []).slice(0, 3).join('、');\n  const url = item.url || 'https://www.youtube.com';\n\n  return {\n    type: 'box',\n    layout: 'vertical',\n    spacing: 'xs',\n    paddingAll: 'sm',\n    backgroundColor: '#252540',\n    cornerRadius: 'md',\n    margin: 'sm',\n    action: { type: 'uri', uri: url },\n    contents: [\n      {\n        type: 'box',\n        layout: 'horizontal',\n        contents: [\n          {\n            type: 'text',\n            text: String(rank),\n            size: 'sm',\n            color: '#FFD700',\n            weight: 'bold',\n            flex: 0,\n            gravity: 'center'\n          },\n          {\n            type: 'text',\n            text: title,\n            size: 'xs',\n            color: '#FFFFFF',\n            wrap: true,\n            maxLines: 2,\n            margin: 'sm',\n            flex: 1\n          }\n        ]\n      },\n      {\n        type: 'text',\n        text: `🔥 ${score}  ·  💬 ${fmtNum(item.comments)}  ·  👍 ${fmtNum(item.likes)}`,\n        size: 'xxs',\n        color: '#AAAAAA',\n        margin: 'xs'\n      },\n      keywords ? {\n        type: 'text',\n        text: `✨ ${keywords}`,\n        size: 'xxs',\n        color: '#7EAACC',\n        margin: 'xs'\n      } : null\n    ].filter(Boolean)\n  };\n}\n\nconst bubbles = Object.entries(categoryConfig).map(([catName, cfg]) => {\n  const items = data[catName] || [];\n  if (items.length === 0) return null;\n\n  return {\n    type: 'bubble',\n    size: 'kilo',\n    header: {\n      type: 'box',\n      layout: 'vertical',\n      backgroundColor: cfg.color,\n      paddingAll: 'md',\n      contents: [\n        {\n          type: 'text',\n          text: `${cfg.emoji} ${catName} TOP${items.length}`,\n          color: '#FFFFFF',\n          weight: 'bold',\n          size: 'md'\n        },\n        {\n          type: 'text',\n          text: `${now} ${session}`,\n          color: '#FFFFFF99',\n          size: 'xxs',\n          margin: 'xs'\n        }\n      ]\n    },\n    body: {\n      type: 'box',\n      layout: 'vertical',\n      backgroundColor: '#1A1A2E',\n      paddingAll: 'md',\n      contents: items.slice(0, 5).map((item, i) => makeVideoRow(item, i + 1))\n    },\n    footer: {\n      type: 'box',\n      layout: 'vertical',\n      backgroundColor: '#111122',\n      paddingAll: 'sm',\n      contents: [{\n        type: 'text',\n        text: '點擊各排名可直接觀看影片',\n        size: 'xxs',\n        color: '#555577',\n        align: 'center'\n      }]\n    }\n  };\n}).filter(Boolean);\n\nreturn [{ json: { flexContents: { type: 'carousel', contents: bubbles } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2576,
+        64
+      ],
+      "id": "3c6e1b7a-e63f-45a2-bb22-19deec36ed27",
+      "name": "📧 組裝 Email 內容"
+    },
+    {
+      "parameters": {
+        "sendTo": "samchang176@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2752,
+        352
+      ],
+      "id": "c874b48d-a3e7-4406-bfe8-3d820efb7a0d",
+      "name": "📨 寄送每日報告 Email",
+      "webhookId": "2f16440e-8c4f-47c6-a33e-2bb5ee54fd9b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rYtCQ5GSALRAtxkO",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        480,
+        -80
+      ],
+      "id": "c20ba1b1-a7db-468c-848e-da115d01a278",
+      "name": "Merge"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        496,
+        288
+      ],
+      "id": "845d79ed-2c38-4937-8875-3b30da39318b",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        704,
+        64
+      ],
+      "id": "e70b6d4d-0576-4409-8ce2-e79da78eb6c0",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "to": "U970d6e484607445514ee7a7ea31e3dca",
+        "messages": {
+          "values": [
+            {
+              "altText": "=📊 YT熱門發燒榜｜{{ $now.setZone('Asia/Taipei').toFormat('MM/dd HH:mm') }} {{ $now.setZone('Asia/Taipei').hour < 12 ? '早報' : '晚報' }}",
+              "flexJson": "={{ JSON.stringify($json.flexContents) }}",
+              "type": "flex"
+            }
+          ]
+        }
+      },
+      "type": "@aotoki/n8n-nodes-line-messaging.lineMessaging",
+      "typeVersion": 1,
+      "position": [
+        2768,
+        64
+      ],
+      "id": "d99b902b-926f-4b15-87a2-50252cd83add",
+      "name": "Line Messaging",
+      "credentials": {
+        "lineMessagingApi": {
+          "id": "o8OBE5hnzTx9voUE",
+          "name": "Line Messaging account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "⏰ 早報觸發 06:00": {
+      "main": [
+        [
+          {
+            "node": "📡 抓取新聞政治 Top40",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "📡 抓取運動 Top20",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "📡 抓取娛樂 Top20",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "📡 抓取生活 Top20",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📡 抓取新聞政治 Top40": {
+      "main": [
+        [
+          {
+            "node": "🏷️ 標記：新聞",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📡 抓取運動 Top20": {
+      "main": [
+        [
+          {
+            "node": "🏷️ 標記：運動",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📡 抓取娛樂 Top20": {
+      "main": [
+        [
+          {
+            "node": "🏷️ 標記：娛樂",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📡 抓取生活 Top20": {
+      "main": [
+        [
+          {
+            "node": "🏷️ 標記：生活",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🏷️ 標記：新聞": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🏷️ 標記：運動": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "🧹 去重過濾 + 計算熱度分": {
+      "main": [
+        [
+          {
+            "node": "🔁 逐部影片處理",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔁 逐部影片處理": {
+      "main": [
+        [
+          {
+            "node": "📦 彙整所有影片資料",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "💬 抓取熱門留言",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "💬 抓取熱門留言": {
+      "main": [
+        [
+          {
+            "node": "🔗 合併影片與留言",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔗 合併影片與留言": {
+      "main": [
+        [
+          {
+            "node": "🔁 逐部影片處理",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📦 彙整所有影片資料": {
+      "main": [
+        [
+          {
+            "node": "📊 分流：新聞 vs 其他",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📊 分流：新聞 vs 其他": {
+      "main": [
+        [
+          {
+            "node": "📝 整理資料給 AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📝 整理資料給 AI": {
+      "main": [
+        [
+          {
+            "node": "🤖 AI 細分新聞分類",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🤖 AI 細分新聞分類": {
+      "main": [
+        [
+          {
+            "node": "🔍 解析 AI 輸出結果",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔍 解析 AI 輸出結果": {
+      "main": [
+        [
+          {
+            "node": "📧 組裝 Email 內容",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📧 組裝 Email 內容": {
+      "main": [
+        [
+          {
+            "node": "Line Messaging",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🏷️ 標記：娛樂": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🏷️ 標記：生活": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "🧹 去重過濾 + 計算熱度分",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "51b3c74b-fb24-4e88-b4cb-bc920db1198f",
+  "meta": {
+    "instanceId": "e79e519af1013664c5c9d7368ca2d608e3b313b0a7ad62b6441dcd118835aefa"
+  },
+  "id": "kXHR5_jelC61NmJfSyzKg",
+  "tags": []
+}
